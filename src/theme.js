@@ -160,6 +160,11 @@ function ThemeNav () {
                         .addClass('current')
                         .attr('aria-expanded','true');
                 }
+                // The local TOC has no numbered toctree classes.
+                link.filter('.local-toc a')
+                    .parentsUntil('.local-toc', 'li')
+                    .addClass('current')
+                    .attr('aria-expanded','true');
                 link[0].scrollIntoView();
             }
         }
