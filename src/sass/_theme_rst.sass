@@ -429,7 +429,7 @@
     @extend .wy-table
     @extend .wy-table-bordered-all
     // A first cell in a row can be an interior cell when an earlier cell spans rows.
-    &:not(.field-list, .footnote, .citation) tbody td:first-child
+    &:not(.field-list):not(.footnote):not(.citation) tbody td:first-child
       border-left-width: 1px
     th
       border-color: $table-border-color
