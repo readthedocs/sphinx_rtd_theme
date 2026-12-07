@@ -79,7 +79,8 @@ jobs:
     steps:
       - run-tox:
           version: py312
-          sphinx-version: "72,73,74,80,81,82,90,latest,dev"
+          # The development version of Sphinx needs Python 3.13 or later
+          sphinx-version: "72,73,74,80,81,82,90,latest"
 
   py313:
     docker:
