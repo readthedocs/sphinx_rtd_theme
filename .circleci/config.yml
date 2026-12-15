@@ -97,11 +97,22 @@ jobs:
           version: py314
           sphinx-version: "81,82,90,91,92,latest,dev"
 
+  py315:
+    docker:
+      - image: 'cimg/python:3.15'
+    steps:
+      - run-tox:
+          version: py315
+          sphinx-version: "81,82,90,91,92,latest,dev"
+
 workflows:
   version: 2
   tests:
     jobs:
       - build
+      - py315:
+          requires:
+            - build
       - py314:
           requires:
             - build
