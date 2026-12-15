@@ -16,6 +16,10 @@ the supported versions table in `docs/development.rst`, and the changelog.
   `docs/` builds (the errors in `docs/demo/demo.rst` are intentional),
   and a visual comparison of the built docs, before and after, shows no unexpected change.
   Any visual difference goes to the maintainer, who decides whether it's acceptable. (Manuel)
+- **The comparison that matters is old set against new set:** the previous Sphinx with the docutils it used
+  (the last release's set, e.g. Sphinx 9.0.4 + docutils 0.22.4 for 3.1.0) against the newest Sphinx
+  with the newest docutils. Any visual change between those two is what must be caught.
+  Comparisons that change one dependency at a time only help find the cause of a change. (Manuel)
 - **The agent does the visual comparison** and shows the person only the differences it found,
   one by one, so they review each difference instead of every page. (Manuel)
 - **Keep an upper bound on docutils and on Sphinx** (in `setup.cfg`),
