@@ -1,5 +1,6 @@
 # Compatibility with new Sphinx, docutils and Python releases
 
+Pull requests: #1715 (Sphinx 9.1 and 9.2, agent instructions).
 Related: issue #1708, pull requests #1712 (docutils 0.23) and #1713 (Sphinx dev only on Python ≥ 3.13).
 
 ## What it is
