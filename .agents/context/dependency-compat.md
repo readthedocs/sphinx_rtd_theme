@@ -1,6 +1,6 @@
 # Compatibility with new Sphinx, docutils and Python releases
 
-Pull requests: #1715 (Sphinx 9.1 and 9.2, agent instructions).
+Pull requests: #1715 (Sphinx 9.1 and 9.2, Python 3.15, agent instructions).
 Related: issue #1708, pull requests #1712 (docutils 0.23) and #1713 (Sphinx dev only on Python ≥ 3.13).
 
 ## What it is
@@ -67,6 +67,7 @@ the supported versions table in `docs/development.rst`, and the changelog.
   Last results (December 2026): with Sphinx 9.2.0, docutils 0.22.4 → 0.23.1 gives byte-for-byte identical HTML on the 20 pages of `docs/`.
   The same holds for docutils 0.21.2 → 0.23.1, and for Python 3.13 + Sphinx 9.0.4 + docutils 0.22.4 → Python 3.14 + Sphinx 9.2.0 + docutils 0.23.1.
   Tests pass on Python 3.14.6 and 3.15.0b4 with Sphinx 9.2.0 and docutils 0.23.1,
-  and on Python 3.15.3 with Sphinx 8.1 to 9.2 and Sphinx master (docutils 0.22.4).
+  and on Python 3.15.3 with Sphinx 8.1 to 9.2 and Sphinx master
+  (docutils 0.21.2 for Sphinx 8.x, 0.22.4 for 9.x and master).
   Against 3.1.0's set (Python 3.13, Sphinx 9.0.4, docutils 0.22.4), Sphinx 9.1.1, Sphinx 9.2.0, docutils 0.23.1
   and Python 3.14.11 + Sphinx 9.2.0 + docutils 0.23.1 all give identical HTML and screenshots.
