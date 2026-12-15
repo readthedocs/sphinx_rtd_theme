@@ -56,6 +56,9 @@ the supported versions table in `docs/development.rst`, and the changelog.
 - CircleCI uses tox 3.27, which needs setuptools to build the sdist: run it locally with
   `uvx --with setuptools --from 'tox~=3.27' tox -e ...`.
 - Subagent worktrees can start from `master` instead of the feature branch; check `git log` first.
+- In visual comparisons, wait for MathJax to finish typesetting before the screenshot:
+  otherwise `demo/demo.html` shifts by a few pixels below the first equation and looks like a change.
+  Rerun any pixel-only difference with identical HTML before reporting it; so far every one was noise.
 - Sphinx 9 renders `.property` in signatures as `<span>` instead of `<em>`
   (`= 1` on attributes and `class` before class names are no longer italic) and loads MathJax 4 instead of 3.
   These changes come from Sphinx, so the theme doesn't need to do anything.
@@ -70,4 +73,5 @@ the supported versions table in `docs/development.rst`, and the changelog.
   and on Python 3.15.3 with Sphinx 8.1 to 9.2 and Sphinx master
   (docutils 0.21.2 for Sphinx 8.x, 0.22.4 for 9.x and master).
   Against 3.1.0's set (Python 3.13, Sphinx 9.0.4, docutils 0.22.4), Sphinx 9.1.1, Sphinx 9.2.0, docutils 0.23.1
-  and Python 3.14.11 + Sphinx 9.2.0 + docutils 0.23.1 all give identical HTML and screenshots.
+  Python 3.14.11 + Sphinx 9.2.0 + docutils 0.23.1, and Python 3.15.3 + Sphinx 9.2.0 + docutils 0.23.1
+  all give identical HTML and screenshots, with intersphinx and MathJax loading.
