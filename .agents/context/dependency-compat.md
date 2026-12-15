@@ -1,7 +1,7 @@
 # Compatibility with new Sphinx, docutils and Python releases
 
-Pull requests: #1715 (Sphinx 9.1 and 9.2, Python 3.15, agent instructions).
-Related: issue #1708, pull requests #1712 (docutils 0.23) and #1713 (Sphinx dev only on Python ≥ 3.13).
+Pull requests: #1715 (Sphinx 9.1 and 9.2, Python 3.15, Sphinx dev only on Python ≥ 3.13, agent instructions).
+Related: issue #1708, pull requests #1712 (docutils 0.23) and #1713 (Sphinx dev only on Python ≥ 3.13, closed as superseded by #1715).
 
 ## What it is
 
@@ -48,8 +48,8 @@ the supported versions table in `docs/development.rst`, and the changelog.
 
 ## Traps
 
-- Sphinx 9.1 needs Python ≥ 3.12 and Sphinx 9.2 needs ≥ 3.13. Sphinx's master branch already needs 3.13,
-  so `py312-sphinxdev` fails until #1713 removes it.
+- Sphinx 9.1 needs Python ≥ 3.12, and Sphinx 9.2 and Sphinx's master branch need ≥ 3.13,
+  so `sphinxdev` only runs on Python 3.13 and later. #1715 took this from #1713.
 - The local `uv` may only know Python 3.15.0b4. `uvx uv@latest python install 3.15` gets the final release, and tox-uv picks it up.
 - Inside a Claude Code sandbox the proxy blocks GitHub archive downloads, so `sphinxdev` fails to install through tox.
   Clone Sphinx with git and `uv pip install` it into the tox env instead.
