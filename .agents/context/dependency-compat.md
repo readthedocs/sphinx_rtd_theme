@@ -1,7 +1,8 @@
 # Compatibility with new Sphinx, docutils and Python releases
 
 Pull requests: #1715 (Sphinx 9.1 and 9.2, Python 3.15, Sphinx dev only on Python ≥ 3.13, agent instructions),
-#1712 (docutils `<0.24`), #1716 (#1712 plus Sphinx 7.3 and 7.4 pins).
+#1712 (docutils `<0.24`), #1716 (#1712 plus Sphinx 7.3 and 7.4 pins),
+#1717 (release 3.1.1rc1, `npm ci` in the release steps).
 Related: issue #1708, pull request #1713 (Sphinx dev only on Python ≥ 3.13, closed as superseded by #1715).
 
 ## What it is
@@ -45,8 +46,6 @@ the supported versions table in `docs/development.rst`, and the changelog.
 
 - The tests in `tests/test_builders.py` check that the builders run and that a few elements
   (search, toctree) are in the HTML; they don't check the rendering. The visual comparison covers that.
-- `docs/contributing.rst` ("Releasing the theme") says `npm install && npm run build`.
-  `npm install` can update `package-lock.json` and change the built assets; `npm ci` doesn't. The doc isn't fixed yet.
 
 ## Map of the code
 
@@ -65,6 +64,8 @@ the supported versions table in `docs/development.rst`, and the changelog.
   so the old version silently stops being tested. `sphinx73` and `sphinx74` had no line until December 2026.
 - npm 6 (Node 14) running as root drops privileges for install scripts, which then run under the system Node
   and fail with "Cannot find module .../install.js". Use `npm ci --unsafe-perm` as root, or a normal user.
+- `bump2version` fails on Python 3.13 and later (`No module named 'sre_constants'`):
+  run it as `uvx --python 3.12 bump2version ...`. It doesn't touch `package-lock.json`; update its top `version` by hand.
 - Sphinx 9.0 and 9.1 require `docutils<0.23`, so only Sphinx 9.2 and later test docutils 0.23.
 - The local `uv` may only know Python 3.15.0b4. `uvx uv@latest python install 3.15` gets the final release, and tox-uv picks it up.
 - Inside a Claude Code sandbox the proxy blocks GitHub archive downloads, so `sphinxdev` fails to install through tox.
