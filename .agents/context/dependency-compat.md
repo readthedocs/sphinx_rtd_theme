@@ -1,43 +1,61 @@
-# Keeping the theme working with new Sphinx, docutils and Python releases
+# Compatibility with new Sphinx, docutils and Python releases
 
-Living context for agents. Don't delete it when a pull request merges:
-add new decisions, mark old ones as replaced and say why.
+Related: issue #1708, pull requests #1712 (docutils 0.23) and #1713 (Sphinx dev only on Python ≥ 3.13).
 
-## Scope
+## What it is
 
-- We support new releases of **Sphinx, docutils and Python**.
-  This means version pins (`setup.cfg`), the test matrix (`tox.ini`, `.circleci/config.yml`),
-  the supported versions table in `docs/development.rst`, and the changelog.
-- **CSS and JavaScript are out of scope for now.**
-  The front-end toolchain (webpack 4, node-sass, Node 14) is outdated
-  and rebuilding `sphinx_rtd_theme/static/` isn't reliable yet.
-  Don't change `src/` or the compiled assets, and don't fix style bugs as part of a compatibility change.
-  If a new dependency version breaks the rendering, report it with screenshots. Don't patch it.
+Keeping the theme working with new releases of Sphinx, docutils and Python:
+the version pins in `setup.cfg`, the test matrix in `tox.ini` and `.circleci/config.yml`,
+the supported versions table in `docs/development.rst`, and the changelog.
 
 ## Decisions
 
-- 2026-12: A new dependency version is compatible when:
-  1. `pytest tests/` passes,
-  2. `docs/` builds (the errors in `docs/demo/demo.rst` are intentional), and
-  3. `bin/visual_diff.py` shows no unexpected change between the last supported version and the new one.
-  Any visual difference is reported to the maintainer, who decides whether it's acceptable.
-- 2026-12: Visual checks are done by the agent, with `bin/visual_diff.py`.
-  Agents read the crops themselves instead of asking a person to look.
-- 2026-12: Keep `docutils` and `sphinx` upper bounds (`<0.24`, `<10`).
-  Raise them only after the checks above pass with the new version.
+- **A new dependency version is compatible when** `pytest tests/` passes,
+  `docs/` builds (the errors in `docs/demo/demo.rst` are intentional),
+  and a visual comparison of the built docs, before and after, shows no unexpected change.
+  Any visual difference goes to the maintainer, who decides whether it's acceptable. (Manuel)
+- **The agent does the visual comparison** and shows the person only the differences it found,
+  one by one, so they review each difference instead of every page. (Manuel)
+- **Keep upper bounds on docutils and Sphinx** (`<0.24`, `<10`),
+  and raise them only after a new version meets the criteria above.
+  This follows the pattern the repo already uses. (Manuel)
+- **CSS and JavaScript are out of scope for now.**
+  The front-end toolchain (webpack 4, node-sass, Node 14) is outdated,
+  so rebuilding `sphinx_rtd_theme/static/` isn't reliable yet.
+  Don't change `src/` or the compiled assets, and don't fix style bugs in a compatibility change.
+  If a new version breaks the rendering, report it with screenshots instead of patching it.
+  (Proposed by the agent, accepted by Manuel.)
+- **The visual comparison script stays out of the repo.** It's a review tool, not part of the test suite. (Manuel)
 
-## Findings
+## Implementer's calls
 
-- 2026-12, Sphinx 9.2.0, docutils 0.22.4 → 0.23.1 (Python 3.13):
-  built HTML is byte-for-byte identical, so no visual differences on the 20 pages of `docs/`.
-  The same is true for docutils 0.21.2 → 0.23.1, and for the full jump from
-  Python 3.13 + Sphinx 9.0.4 + docutils 0.22.4 to Python 3.14 + Sphinx 9.2.0 + docutils 0.23.1.
-- 2026-12, Sphinx 8.2.3 → 9.2.0 (docutils 0.22.4), for reference:
-  Sphinx 9 renders `.property` in signatures as `<span>` instead of `<em>`
-  (so `= 1` on attributes and `class` before class names are no longer italic),
-  and loads MathJax 4 instead of 3. These come from Sphinx and the theme doesn't need to change.
-- Tests pass on Python 3.14.6 and 3.15.0b4 with Sphinx 9.2.0 and docutils 0.23.1.
+- Sphinx 9.1 is tested on Python 3.12–3.14 and Sphinx 9.2 only on 3.13–3.14, matching their minimum Python versions.
 
-## Related
+## Known gaps
 
-- Issue #1708, pull requests #1712 (docutils 0.23) and #1713 (Sphinx dev only on Python ≥ 3.13).
+- The tests in `tests/test_builders.py` only check that the builders run; they don't check the output.
+  The visual comparison covers rendering.
+
+## Map of the code
+
+- `setup.cfg`: `install_requires` holds the docutils and Sphinx bounds.
+- `tox.ini`: one factor per Sphinx minor version (`sphinx91`, `sphinx92`, ...) and `sphinxdev` for Sphinx's master branch.
+- `.circleci/config.yml`: lists, per Python job, the Sphinx factors to run; keep it in step with `tox.ini`.
+- `docs/development.rst`: the supported versions table.
+- `docs/changelog.rst`: one entry per release.
+
+## Traps
+
+- Sphinx 9.1 needs Python ≥ 3.12 and Sphinx 9.2 needs ≥ 3.13. Sphinx's master branch already needs 3.13,
+  so `py312-sphinxdev` fails until #1713 removes it.
+- Sphinx 9 renders `.property` in signatures as `<span>` instead of `<em>`
+  (`= 1` on attributes and `class` before class names are no longer italic) and loads MathJax 4 instead of 3.
+  These changes come from Sphinx, so the theme doesn't need to do anything.
+
+## How to check
+
+- `tox -e py314-sphinx92`, or another factor from `tox.ini`.
+- Build the docs with each dependency set and compare the HTML and full-page screenshots.
+  Last results (December 2026): with Sphinx 9.2.0, docutils 0.22.4 → 0.23.1 gives byte-for-byte identical HTML on the 20 pages of `docs/`.
+  The same holds for docutils 0.21.2 → 0.23.1, and for Python 3.13 + Sphinx 9.0.4 + docutils 0.22.4 → Python 3.14 + Sphinx 9.2.0 + docutils 0.23.1.
+  Tests pass on Python 3.14.6 and 3.15.0b4 with Sphinx 9.2.0 and docutils 0.23.1.
