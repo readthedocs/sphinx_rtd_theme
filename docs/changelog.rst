@@ -4,7 +4,16 @@ Changelog
 
 .. seealso:: :ref:`howto_upgrade`
 
-.. |theme_version| replace:: 3.1.0
+.. |theme_version| replace:: 3.1.1
+
+.. _release-3.1.1:
+
+3.1.1
+=====
+
+* Added support for docutils 0.23
+* Added support for Python 3.15
+* Tested with Sphinx 9.1 and 9.2
 
 .. _release-3.1.0:
 

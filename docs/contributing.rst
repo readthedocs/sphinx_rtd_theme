@@ -18,7 +18,7 @@ changes, rebuild the static assets, and rebuild the Sphinx demo documentation.
 
 .. note::
     The installation of Node is outside the scope of this documentation. You
-    will need Node version 10+ in order to make changes to this theme.
+    will need Node 14.20, the version CI uses, in order to make changes to this theme.
 
 Set up your environment
 -----------------------
@@ -240,11 +240,10 @@ To release a new version of the theme, core team will take the following steps:
 #. Update the changelog (``docs/changelog.rst``) with the version information.
 #. Run ``python setup.py update_translations`` to compile new translation files
    and update Transifex.
-#. Run ``npm install && npm run build`` to rebuild all the theme assets,
-   notice that ``package-lock.json`` will be updated with a new package
-   version. But take care that it isn't also bumping versions of dependencies
-   in ways that are risky to the release. *If* ``package-lock.json`` changes, you
-   need to commit it to git and tag it together with your release.
+#. Run ``npm ci && npm run build`` with Node 14.20, the version CI uses, to rebuild all the theme assets.
+   ``npm ci`` installs the exact versions in ``package-lock.json``, so the assets
+   only change if their sources changed. Update the ``version`` field at the top of
+   ``package-lock.json`` to match the new version, and commit it with your release.
 #. Commit these changes to a pull request.
 #. Merge the pull request after review.
 #. Check out ``master`` branch locally for tagging. **Remember to pull from remote**.
