@@ -30,7 +30,8 @@ the supported versions table in `docs/development.rst`, and the changelog.
 
 ## Implementer's calls
 
-- Sphinx 9.1 is tested on Python 3.12–3.14 and Sphinx 9.2 only on 3.13–3.14, matching their minimum Python versions.
+- Sphinx 9.1 is tested on Python 3.12–3.15 and Sphinx 9.2 only on 3.13–3.15, matching their minimum Python versions.
+- Python 3.15 runs the same Sphinx factors as 3.14 (8.1 to 9.2, latest and dev); all pass on 3.15.3.
 
 ## Known gaps
 
@@ -49,6 +50,12 @@ the supported versions table in `docs/development.rst`, and the changelog.
 
 - Sphinx 9.1 needs Python ≥ 3.12 and Sphinx 9.2 needs ≥ 3.13. Sphinx's master branch already needs 3.13,
   so `py312-sphinxdev` fails until #1713 removes it.
+- The local `uv` may only know Python 3.15.0b4. `uvx uv@latest python install 3.15` gets the final release, and tox-uv picks it up.
+- Inside a Claude Code sandbox the proxy blocks GitHub archive downloads, so `sphinxdev` fails to install through tox.
+  Clone Sphinx with git and `uv pip install` it into the tox env instead.
+- CircleCI uses tox 3.27, which needs setuptools to build the sdist: run it locally with
+  `uvx --with setuptools --from 'tox~=3.27' tox -e ...`.
+- Subagent worktrees can start from `master` instead of the feature branch; check `git log` first.
 - Sphinx 9 renders `.property` in signatures as `<span>` instead of `<em>`
   (`= 1` on attributes and `class` before class names are no longer italic) and loads MathJax 4 instead of 3.
   These changes come from Sphinx, so the theme doesn't need to do anything.
@@ -59,4 +66,7 @@ the supported versions table in `docs/development.rst`, and the changelog.
 - Build the docs with each dependency set and compare the HTML and full-page screenshots.
   Last results (December 2026): with Sphinx 9.2.0, docutils 0.22.4 → 0.23.1 gives byte-for-byte identical HTML on the 20 pages of `docs/`.
   The same holds for docutils 0.21.2 → 0.23.1, and for Python 3.13 + Sphinx 9.0.4 + docutils 0.22.4 → Python 3.14 + Sphinx 9.2.0 + docutils 0.23.1.
-  Tests pass on Python 3.14.6 and 3.15.0b4 with Sphinx 9.2.0 and docutils 0.23.1.
+  Tests pass on Python 3.14.6 and 3.15.0b4 with Sphinx 9.2.0 and docutils 0.23.1,
+  and on Python 3.15.3 with Sphinx 8.1 to 9.2 and Sphinx master (docutils 0.22.4).
+  Against 3.1.0's set (Python 3.13, Sphinx 9.0.4, docutils 0.22.4), Sphinx 9.1.1, Sphinx 9.2.0, docutils 0.23.1
+  and Python 3.14.11 + Sphinx 9.2.0 + docutils 0.23.1 all give identical HTML and screenshots.
