@@ -38,11 +38,6 @@ the supported versions table in `docs/development.rst`, and the changelog.
 - Sphinx 9.1 is tested on Python 3.12–3.15 and Sphinx 9.2 only on 3.13–3.15, matching their minimum Python versions.
 - Python 3.15 runs the same Sphinx factors as 3.14 (8.1 to 9.2, latest and dev); all pass on 3.15.3.
 
-## Open questions
-
-- `docs/contributing.rst` ("Releasing the theme") rebuilds the assets with `npm run build`,
-  which conflicts with keeping CSS and JavaScript out of scope. Manuel to decide before the next release.
-
 ## Known gaps
 
 - The tests in `tests/test_builders.py` check that the builders run and that a few elements
@@ -63,6 +58,8 @@ the supported versions table in `docs/development.rst`, and the changelog.
 - Every `sphinxNN` factor in the envlist needs its own deps line in `tox.ini`.
   Without one, tox installs the newest Sphinx the Python version allows and the job still passes,
   so the old version silently stops being tested. `sphinx73` and `sphinx74` had no line until December 2026.
+- npm 6 (Node 14) running as root drops privileges for install scripts, which then run under the system Node
+  and fail with "Cannot find module .../install.js". Use `npm ci --unsafe-perm` as root, or a normal user.
 - Sphinx 9.0 and 9.1 require `docutils<0.23`, so only Sphinx 9.2 and later test docutils 0.23.
 - The local `uv` may only know Python 3.15.0b4. `uvx uv@latest python install 3.15` gets the final release, and tox-uv picks it up.
 - Inside a Claude Code sandbox the proxy blocks GitHub archive downloads, so `sphinxdev` fails to install through tox.
@@ -80,6 +77,11 @@ the supported versions table in `docs/development.rst`, and the changelog.
   These changes come from Sphinx, so the theme doesn't need to do anything.
 
 ## How to check
+
+- The release process in `docs/contributing.rst` rebuilds the assets with `npm run build`.
+  With unchanged sources this doesn't change anything: Node 14.20.0, `npm ci` and `npm run build`
+  give a `sphinx_rtd_theme/static/` byte-identical to the committed one, and `package-lock.json` stays the same
+  (checked December 2026, Linux x64). Use `npm ci`, not `npm install`, so the lockfile isn't updated.
 
 - `tox -e py314-sphinx92`, or another factor from `tox.ini`.
 - Build the docs with each dependency set and compare the HTML and full-page screenshots.
