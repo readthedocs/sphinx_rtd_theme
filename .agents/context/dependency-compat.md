@@ -1,7 +1,7 @@
 # Compatibility with new Sphinx, docutils and Python releases
 
 Pull requests: #1715 (Sphinx 9.1 and 9.2, Python 3.15, Sphinx dev only on Python ≥ 3.13, agent instructions),
-#1712 (docutils `<0.24`).
+#1712 (docutils `<0.24`), #1716 (#1712 plus Sphinx 7.3 and 7.4 pins).
 Related: issue #1708, pull request #1713 (Sphinx dev only on Python ≥ 3.13, closed as superseded by #1715).
 
 ## What it is
