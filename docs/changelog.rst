@@ -4,12 +4,12 @@ Changelog
 
 .. seealso:: :ref:`howto_upgrade`
 
-.. |theme_version| replace:: 3.1.1
+.. |theme_version| replace:: 3.1.1rc1
 
-.. _release-3.1.1:
+.. _release-3.1.1rc1:
 
-3.1.1
-=====
+3.1.1rc1
+========
 
 * Added support for docutils 0.23
 * Added support for Python 3.15
