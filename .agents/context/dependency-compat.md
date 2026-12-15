@@ -43,9 +43,6 @@ the supported versions table in `docs/development.rst`, and the changelog.
 
 - The tests in `tests/test_builders.py` check that the builders run and that a few elements
   (search, toctree) are in the HTML; they don't check the rendering. The visual comparison covers that.
-- `tox.ini` has no deps line for `sphinx73` and `sphinx74`, so those factors install the newest Sphinx
-  the Python version allows (7.4.7 on 3.9, 8.1.3 on 3.10, 9.1.1 on 3.12, 9.2 on 3.13 and later):
-  Sphinx 7.3 isn't tested at all, and 7.4 only on Python 3.9.
 
 ## Map of the code
 
@@ -59,6 +56,9 @@ the supported versions table in `docs/development.rst`, and the changelog.
 
 - Sphinx 9.1 needs Python ≥ 3.12, and Sphinx 9.2 and Sphinx's master branch need ≥ 3.13,
   so `sphinxdev` only runs on Python 3.13 and later. #1715 took this from #1713.
+- Every `sphinxNN` factor in the envlist needs its own deps line in `tox.ini`.
+  Without one, tox installs the newest Sphinx the Python version allows and the job still passes,
+  so the old version silently stops being tested. `sphinx73` and `sphinx74` had no line until December 2026.
 - Sphinx 9.0 and 9.1 require `docutils<0.23`, so only Sphinx 9.2 and later test docutils 0.23.
 - The local `uv` may only know Python 3.15.0b4. `uvx uv@latest python install 3.15` gets the final release, and tox-uv picks it up.
 - Inside a Claude Code sandbox the proxy blocks GitHub archive downloads, so `sphinxdev` fails to install through tox.
