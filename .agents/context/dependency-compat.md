@@ -31,17 +31,15 @@ the supported versions table in `docs/development.rst`, and the changelog.
   Don't change `src/` or the compiled assets, and don't fix style bugs in a compatibility change.
   If a new version breaks the rendering, report it with screenshots instead of patching it.
   (Proposed by the agent, accepted by Manuel.)
+- **Rebuilding the assets in a release is fine with the same tools** (Node 14.20, `npm ci`),
+  which give output identical to the committed assets. If those tools can't be used, review the rebuild in depth.
+  This narrows the CSS and JavaScript decision above to changing `src/`. (Manuel)
 - **The visual comparison script stays out of the repo.** It's a review tool, not part of the test suite. (Manuel)
 
 ## Implementer's calls
 
 - Sphinx 9.1 is tested on Python 3.12–3.15 and Sphinx 9.2 only on 3.13–3.15, matching their minimum Python versions.
 - Python 3.15 runs the same Sphinx factors as 3.14 (8.1 to 9.2, latest and dev); all pass on 3.15.3.
-
-## Open questions
-
-- The CSS and JavaScript decision gives "rebuilding isn't reliable" as its reason, but the assets now rebuild
-  byte-identical with Node 14 and `npm ci`. Does the decision still hold? Manuel to say.
 
 ## Known gaps
 
