@@ -16,8 +16,8 @@ the supported versions table in `docs/development.rst`, and the changelog.
   Any visual difference goes to the maintainer, who decides whether it's acceptable. (Manuel)
 - **The agent does the visual comparison** and shows the person only the differences it found,
   one by one, so they review each difference instead of every page. (Manuel)
-- **Keep upper bounds on docutils and Sphinx** (`<0.24`, `<10`),
-  and raise them only after a new version meets the criteria above.
+- **Keep an upper bound on docutils and on Sphinx** (in `setup.cfg`),
+  and raise each one only after a new version meets the criteria above.
   This follows the pattern the repo already uses. (Manuel)
 - **CSS and JavaScript are out of scope for now.**
   The front-end toolchain (webpack 4, node-sass, Node 14) is outdated,
@@ -33,8 +33,8 @@ the supported versions table in `docs/development.rst`, and the changelog.
 
 ## Known gaps
 
-- The tests in `tests/test_builders.py` only check that the builders run; they don't check the output.
-  The visual comparison covers rendering.
+- The tests in `tests/test_builders.py` check that the builders run and that a few elements
+  (search, toctree) are in the HTML; they don't check the rendering. The visual comparison covers that.
 
 ## Map of the code
 
