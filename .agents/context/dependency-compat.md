@@ -38,10 +38,17 @@ the supported versions table in `docs/development.rst`, and the changelog.
 - Sphinx 9.1 is tested on Python 3.12–3.15 and Sphinx 9.2 only on 3.13–3.15, matching their minimum Python versions.
 - Python 3.15 runs the same Sphinx factors as 3.14 (8.1 to 9.2, latest and dev); all pass on 3.15.3.
 
+## Open questions
+
+- The CSS and JavaScript decision gives "rebuilding isn't reliable" as its reason, but the assets now rebuild
+  byte-identical with Node 14 and `npm ci`. Does the decision still hold? Manuel to say.
+
 ## Known gaps
 
 - The tests in `tests/test_builders.py` check that the builders run and that a few elements
   (search, toctree) are in the HTML; they don't check the rendering. The visual comparison covers that.
+- `docs/contributing.rst` ("Releasing the theme") says `npm install && npm run build`.
+  `npm install` can update `package-lock.json` and change the built assets; `npm ci` doesn't. The doc isn't fixed yet.
 
 ## Map of the code
 
@@ -78,23 +85,20 @@ the supported versions table in `docs/development.rst`, and the changelog.
 
 ## How to check
 
-- The release process in `docs/contributing.rst` rebuilds the assets with `npm run build`.
-  With unchanged sources this doesn't change anything: Node 14.20.0, `npm ci` and `npm run build`
-  give a `sphinx_rtd_theme/static/` byte-identical to the committed one, and `package-lock.json` stays the same
-  (checked December 2026, Linux x64). Use `npm ci`, not `npm install`, so the lockfile isn't updated.
-
 - `tox -e py314-sphinx92`, or another factor from `tox.ini`.
-- Build the docs with each dependency set and compare the HTML and full-page screenshots.
-  Last results (December 2026): with Sphinx 9.2.0, docutils 0.22.4 → 0.23.1 gives byte-for-byte identical HTML on the 20 pages of `docs/`.
-  The same holds for docutils 0.21.2 → 0.23.1, and for Python 3.13 + Sphinx 9.0.4 + docutils 0.22.4 → Python 3.14 + Sphinx 9.2.0 + docutils 0.23.1.
-  Tests pass on Python 3.14.6 and 3.15.0b4 with Sphinx 9.2.0 and docutils 0.23.1,
-  and on Python 3.15.3 with Sphinx 8.1 to 9.2 and Sphinx master
-  (docutils 0.21.2 for Sphinx 8.x, 0.22.4 for 9.x and master, because the theme still capped docutils at `<0.23`).
-  Against 3.1.0's set (Python 3.13, Sphinx 9.0.4, docutils 0.22.4), Sphinx 9.1.1, Sphinx 9.2.0, docutils 0.23.1
-  Python 3.14.11 + Sphinx 9.2.0 + docutils 0.23.1, and Python 3.15.3 + Sphinx 9.2.0 + docutils 0.23.1
-  all give identical HTML and screenshots, with intersphinx and MathJax loading.
-  With docutils `<0.24` (#1712), these tox envs pass: py310-sphinx74 (installs 8.1.3), py311-sphinx80,
-  py312-sphinx82, py312-sphinx91, py313-sphinx90, py313/314/315-sphinx92, py315-sphinxlatest, py315 with Sphinx master,
-  and every factor of the py312 CircleCI job under tox 3.27. Python 3.8 and 3.9 were left to CircleCI.
-  docutils 0.23.1 was installed only with Sphinx 9.2, latest and master on Python 3.13 and later;
-  the rest kept 0.21 or 0.22. docutils 0.22.4 → 0.23.1 with Sphinx 9.2.0 again gives identical HTML and screenshots.
+- Build the docs with the last release's set and with the newest set, and compare the HTML and
+  full-page screenshots at 1280 px and 400 px (see Decisions).
+- Last results (December 2026), all on the 20 pages of `docs/`, with intersphinx and MathJax loading:
+  - Against 3.1.0's set (Python 3.13 + Sphinx 9.0.4 + docutils 0.22.4), these give identical HTML and screenshots:
+    Sphinx 9.1.1 + docutils 0.22.4; Sphinx 9.2.0 + docutils 0.22.4;
+    Python 3.14.11 + Sphinx 9.2.0 + docutils 0.23.1; Python 3.15.3 + Sphinx 9.2.0 + docutils 0.23.1.
+  - With Sphinx 9.2.0, docutils 0.22.4 → 0.23.1 gives identical HTML and screenshots.
+  - Before #1712 (docutils `<0.23`), all Sphinx factors from 8.1 to master passed on Python 3.15.3.
+  - With docutils `<0.24`, these tox envs pass: py311-sphinx80, py312-sphinx82, py312-sphinx91, py313-sphinx90,
+    py313/314/315-sphinx92, py315-sphinxlatest and py315 with Sphinx master;
+    py39–py313 with sphinx73 (Sphinx 7.3.7) and sphinx74 (Sphinx 7.4.7), and py313-sphinx{73,74} under tox 3.27.
+    Python 3.8 is left to CircleCI. docutils 0.23.1 is installed only with Sphinx 9.2, latest and master
+    on Python 3.13 and later; the rest keep 0.21 or 0.22.
+- Not this feature, but checked: with unchanged sources, rebuilding the assets as the release process does
+  (Node 14.20.0, `npm ci`, `npm run build`) gives a `sphinx_rtd_theme/static/` byte-identical to the committed one,
+  and `package-lock.json` stays the same (Linux x64).
