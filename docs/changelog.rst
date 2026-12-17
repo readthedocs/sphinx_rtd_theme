@@ -4,7 +4,18 @@ Changelog
 
 .. seealso:: :ref:`howto_upgrade`
 
-.. |theme_version| replace:: 3.1.1rc1
+.. |theme_version| replace:: 3.1.1
+
+.. _release-3.1.1:
+
+3.1.1
+=====
+
+* Added support for docutils 0.23
+* Added support for Python 3.15
+* Tested with Sphinx 9.1 and 9.2
+* Removed unused font files from ``static/fonts/`` in the published package.
+  The theme loads its fonts from ``static/css/fonts/``.
 
 .. _release-3.1.1rc1:
 
