@@ -22,7 +22,11 @@ C++ API
 
 .. cpp:function:: const MyType Foo(const MyType bar)
 
-   Some function type thing
+   Compare the ``const`` keywords in the signature with the example below.
+
+   .. code-block:: cpp
+
+      const MyType result = Foo(bar);
 
 .. cpp:class:: template<typename T, std::size_t N> std::array
 
